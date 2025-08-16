@@ -1,0 +1,32 @@
+package securin;
+	import java.net.InetAddress;
+	import java.util.Scanner;
+
+	public class HostReachability {
+	    public static void main(String[] args) {
+	        Scanner sc = new Scanner(System.in);
+
+	        System.out.print("Enter host name or IP address: ");
+	        String host = sc.nextLine();
+
+	        try {
+	            InetAddress inet = InetAddress.getByName(host);
+
+	            System.out.println("Host: " + inet.getHostName());
+	            System.out.println("IP Address: " + inet.getHostAddress());
+
+	            // Check reachability (timeout 3000 ms = 3 sec)
+	            if (inet.isReachable(3000)) {
+	                System.out.println("✅ Host is reachable (Ping Successful!)");
+	            } else {
+	                System.out.println("❌ Host is NOT reachable (Ping Failed!)");
+	            }
+	        } catch (Exception e) {
+	            System. out.println("Error: " + e.getMessage());
+	        }
+
+	        sc.close();
+	    }
+	}
+
+
